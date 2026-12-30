@@ -2,6 +2,8 @@
 
 A local-first maintenance record for household assets.
 
+![Home Maintenance in the browser](docs/preview.jpg)
+
 ## MVP contract
 
 - Add a maintained item with location, interval in days, notes, and an optional Household Inventory reference.
@@ -17,8 +19,23 @@ A local-first maintenance record for household assets.
 
 Home Maintenance owns maintenance history and schedule derivation. Household Inventory owns the physical item and quantity.
 
-## Local checks
+## Links with other apps
+
+Opened by other apps:
+
+- `maintenance://add?itemId=<id>&name=<name>&location=<optional location>` starts a maintained item from Household Inventory.
+
+Opens in other apps:
+
+- `inventory://open?itemId=<id>` shows the linked item in Household Inventory.
+- `chores://add?source=maintenance&sourceId=<id>&title=<title>&dueOn=<optional date>` starts a chore in Shared Chores.
+
+Ids stay references: the app that an item comes from keeps owning it. The links work between installed phone apps. In a browser they do nothing yet (moritzbrantner/example-apps#61).
+
+## Development
 
 ```sh
-bun run verify
+bun install
+bun run start   # Expo development server
+bun run verify  # tests, type check and web build
 ```
