@@ -3,7 +3,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
 import {
   KeyboardAvoidingView,
-  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -26,6 +25,7 @@ import {
   parseInventoryMaintenanceHandoff,
   type MaintainedAsset,
 } from '../lib/maintenance';
+import { openAppLink, useAppLinks } from '../platform/use-app-links';
 
 const STORAGE_KEY = '@example-apps/maintenance/assets-v1';
 
@@ -87,21 +87,14 @@ export default function MaintenanceApp() {
     return () => clearTimeout(timer);
   }, [assets, hydrated]);
 
-  useEffect(() => {
-    const handleUrl = (url: string) => {
-      const handoff = parseInventoryMaintenanceHandoff(url);
-      if (!handoff) return;
-      setName(handoff.name);
-      setInventoryItemId(handoff.itemId);
-      setLocation(handoff.location);
-      setMessage('Asset received from Household Inventory.');
-    };
-    void Linking.getInitialURL().then((url) => {
-      if (url) handleUrl(url);
-    });
-    const subscription = Linking.addEventListener('url', ({ url }) => handleUrl(url));
-    return () => subscription.remove();
-  }, []);
+  useAppLinks('maintenance', (url) => {
+    const handoff = parseInventoryMaintenanceHandoff(url);
+    if (!handoff) return;
+    setName(handoff.name);
+    setInventoryItemId(handoff.itemId);
+    setLocation(handoff.location);
+    setMessage('Asset received from Household Inventory.');
+  });
 
   const orderedAssets = useMemo(
     () =>
@@ -151,13 +144,13 @@ export default function MaintenanceApp() {
   const openInventory = (asset: MaintainedAsset) => {
     const url = buildInventoryOpenHandoff(asset);
     if (!url) return;
-    void Linking.openURL(url).catch(() => {
+    void openAppLink(url).catch(() => {
       setMessage('Household Inventory is not installed or cannot open this handoff here.');
     });
   };
 
   const openChores = (asset: MaintainedAsset) => {
-    void Linking.openURL(buildChoreHandoff(asset)).catch(() => {
+    void openAppLink(buildChoreHandoff(asset)).catch(() => {
       setMessage('Shared Chores is not installed or cannot open this handoff here.');
     });
   };
