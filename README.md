@@ -30,7 +30,7 @@ Opens in other apps:
 - `inventory://open?itemId=<id>` shows the linked item in Household Inventory.
 - `chores://add?source=maintenance&sourceId=<id>&title=<title>&dueOn=<optional date>` starts a chore in Shared Chores.
 
-Ids stay references: the app that an item comes from keeps owning it. The links work between installed phone apps. In a browser they do nothing yet (moritzbrantner/example-apps#61).
+Ids stay references: the app that an item comes from keeps owning it. In a browser the same links lead to the web versions, for example `maintenance://` to `https://st-boniface.github.io/maintenance/#`. What follows the `#` stays in the browser.
 
 ## Development
 

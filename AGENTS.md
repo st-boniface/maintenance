@@ -3,7 +3,7 @@
 ## Boundary
 
 - This repository is one Expo app. It owns its product behavior and its data, and it depends on no other app at runtime.
-- The rules of the app live in `lib/` as plain TypeScript without React Native, with tests next to them. Screens in `app/` use them and do not repeat them.
+- The rules of the app live in `lib/` as plain TypeScript without React Native, with tests next to them. Screens in `app/` use them and do not repeat them. Code that talks to the device or the browser is in `platform/`.
 - Use an existing library or one of the shared repositories for reusable capabilities such as media, rendering or persistence instead of building them here.
 - Other apps are reached only through the links in the README. An id from another app is an opaque reference and gives no authority over its data. Validate what arrives and ignore a malformed link. The receiving app owns the format of its links: optional parameters may be added, while an incompatible change needs a new link.
 
